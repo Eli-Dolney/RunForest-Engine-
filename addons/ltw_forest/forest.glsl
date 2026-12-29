@@ -38,7 +38,7 @@ layout(set = 0, binding = 0, std430) restrict readonly buffer Params {
 	vec4 shadow;    // distance of model shadows, of picture shadows, y_min, y_step
 	vec4 plant;     // cell size, distance, amount, kinds of plants
 	vec4 more;      // kinds of trees, hide behind hills 0/1, height px, density px
-	vec4 sun;       // direction towards the sun
+	vec4 sun;       // direction towards the sun, up to where shadows of fine models are drawn
 } P;
 layout(set = 0, binding = 1, std430) restrict readonly buffer Tiles { Tile tile[]; };
 layout(set = 0, binding = 2, std430) restrict readonly buffer Trees { uint tree[]; };
@@ -165,21 +165,21 @@ void main() {
 		if (s > P.lod.z) {
 			uint l = s > P.lod.x ? 0u : (s > P.lod.y ? 1u : 2u);
 			o.info = vec4(turn, float(k), 1.0, rnd);
-			add(k * 4u + l, o);
+			add(k * 5u + l, o);
 		}
 		float f = 1.0 - smoothstep(P.lod.z, P.lod.z * P.lod.w, s);
 		if (f > 0.0) {
 			o.info = vec4(turn, float(k), f + floor(wide * 100.0), rnd);
-			add(T * 4u, o);
+			add(T * 5u, o);
 		}
 	}
 	// every tree that is drawn as a model also throws the shadow of a model, or it would look lit on one side of a line
 	if (d < P.shadow.x && s > P.lod.z * 0.9 && (d < 30.0 || in_view(mid, ball + h * 1.6))) {
 		o.info = vec4(turn, float(k), 1.0, rnd);
-		add(k * 4u + 3u, o);
+		add(k * 5u + (d < P.sun.w ? 3u : 4u), o); // further away the shadow of a much lighter model is enough
 	} else if (d < P.shadow.y && s > 0.03 && in_view(mid, ball + h * 1.6)) {
 		o.info = vec4(turn, float(k), 1.0 + floor(wide * 100.0), rnd);
-		add(T * 4u + 1u, o);
+		add(T * 5u + 1u, o);
 	}
 }
 #endif
@@ -213,7 +213,7 @@ void main() {
 			o.info = vec4(float(hash(h) & 65535u) / 65536.0 * 6.2831853, float(k), 1.0, j.x);
 			if (size > 0.05 && in_view(o.at.xyz + vec3(0.0, a.x * size * 0.5, 0.0), length(a.xy) * size)) {
 				float d = distance(o.at.xyz, P.cam.xyz);
-				add(T * 4u + 2u + k * 3u + (d < 3.0 + 3.0 * a.x ? 0u : d < 9.0 + 7.0 * a.x ? 1u : 2u), o);
+				add(T * 5u + 2u + k * 3u + (d < 3.0 + 14.0 * a.x ? 0u : d < 9.0 + 35.0 * a.x ? 1u : 2u), o);
 			}
 			return;
 		}
@@ -223,7 +223,7 @@ void main() {
 
 #ifdef PASS_ARGS
 void main() {
-	uint n = uint(P.more.x) * 4u + 2u + uint(P.plant.w) * 3u;
+	uint n = uint(P.more.x) * 5u + 2u + uint(P.plant.w) * 3u;
 	for (uint i = 0u; i < n; i++) {
 		uint c = min(count[i], bin[i].y);
 		arg[i * 3u] = clamp((c + 63u) / 64u, 1u, 65535u);

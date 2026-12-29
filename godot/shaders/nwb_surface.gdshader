@@ -21,6 +21,13 @@ uniform float cover_height : hint_range(0.0, 8.0) = 1.2; // how high it climbs, 
 uniform float cover_tile : hint_range(0.5, 8.0) = 2.0;
 group_uniforms;
 
+group_uniforms forest;
+uniform sampler2D forest_map : hint_default_black, filter_linear, repeat_disable; // where the forest is dense
+uniform float forest_size = 1.0; // metres
+uniform float forest_shade : hint_range(0.0, 1.0) = 0.0; // share of the light of the sky that the crowns keep from the trunks
+group_uniforms;
+
+varying float v_roof;
 varying float v_tone;
 varying float v_high;
 varying vec3 v_world;
@@ -32,6 +39,7 @@ void vertex() {
 	v_tone = fract(sin(dot(MODEL_MATRIX[3].xz, vec2(12.9898, 78.233))) * 43758.5453);
 	v_world = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
 	v_up = MODEL_NORMAL_MATRIX * NORMAL;
+	v_roof = forest_shade > 0.0 ? forest_shade * smoothstep(0.1, 0.6, textureLod(forest_map, MODEL_MATRIX[3].xz / forest_size + 0.5, 0.0).r) * (1.0 - smoothstep(5.0, 16.0, v_high)) : 0.0;
 }
 
 float light_of(vec3 c) {
@@ -76,6 +84,6 @@ void fragment() {
 	ROUGHNESS = clamp(rough, 0.2, 1.0);
 	METALLIC = m.r;
 	SPECULAR = 0.35;
-	AO = m.g;
+	AO = m.g * (1.0 - v_roof);
 	AO_LIGHT_AFFECT = 0.35;
 }

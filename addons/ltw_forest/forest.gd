@@ -10,6 +10,8 @@ extends Node3D
 ## Up to this distance (metres) every tree is drawn, beyond it fewer and fewer, the biggest ones last.
 @export_range(50, 1500, 10) var full_distance := 260.0
 @export var model_shadows := 220.0
+## Up to here (metres) the shadows come from the third detail level, then from a much lighter model.
+@export var fine_shadows := 60.0
 @export var picture_shadows := 350.0
 @export var hide_behind_hills := true
 ## 0 = no small plants
@@ -18,8 +20,10 @@ extends Node3D
 ## Lowers the detail by itself when more than this many million triangles of tree models are drawn.
 @export var most_million_triangles := 12.0
 @export var sun: DirectionalLight3D
+## Share of the light of the sky that the crowns keep from the trunks below them.
+@export_range(0.0, 1.0, 0.01) var trunk_shade := 0.62
 
-const ROOM := [256, 2048, 12288, 8192] # trees of one kind: level 0, 1, 2, shadow
+const ROOM := [256, 2048, 12288, 2048, 8192] # trees of one kind: level 0, 1, 2, shadow near by, shadow further away
 const ROOM_FAR := 393216
 const ROOM_FAR_SHADOW := 49152
 const ROOM_PLANT := [512, 2048, 16384]
@@ -30,6 +34,7 @@ var counts := PackedInt32Array()
 var drawn := {models = 0, pictures = 0, plants = 0, model_triangles = 0, checked = 0}
 var auto := 1.0
 var far_mat := ShaderMaterial.new()
+var bark: Array[ShaderMaterial] = []
 
 var rd: RenderingDevice
 var shader := {}
@@ -90,6 +95,57 @@ static func plain(o: MeshInstance3D) -> ArrayMesh:
 		m.surface_set_material(s, o.get_active_material(s))
 	return m
 
+# a much lighter model for shadows further away: one leaf card in so many stays and grows, so the crown lets through as much light as before
+static func light(m: ArrayMesh, one_in := 5) -> ArrayMesh:
+	var o := ArrayMesh.new()
+	for s in m.get_surface_count():
+		var a := m.surface_get_arrays(s)
+		var mat := m.surface_get_material(s)
+		var leaves: bool = mat is ShaderMaterial and mat.shader.resource_path.ends_with("foliage.gdshader")
+		var v: PackedVector3Array = a[Mesh.ARRAY_VERTEX]
+		if leaves and a[Mesh.ARRAY_INDEX].size() > 900:
+			a[Mesh.ARRAY_INDEX] = _fewer(v, a[Mesh.ARRAY_INDEX], one_in)
+			a[Mesh.ARRAY_VERTEX] = v
+		o.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, a)
+		o.surface_set_material(s, mat)
+	return o
+
+static func _fewer(v: PackedVector3Array, ix: PackedInt32Array, one_in: int) -> PackedInt32Array:
+	# which corners belong to one card
+	var up := PackedInt32Array(range(v.size()))
+	for i in range(0, ix.size(), 3):
+		var r := _top(up, ix[i])
+		for j in [1, 2]:
+			up[_top(up, ix[i + j])] = r
+	var cards := {}
+	for i in range(0, ix.size(), 3):
+		var r := _top(up, ix[i])
+		if not cards.has(r):
+			cards[r] = PackedInt32Array()
+		cards[r].append_array([ix[i], ix[i + 1], ix[i + 2]])
+	var out := PackedInt32Array()
+	var n := 0
+	for r in cards:
+		n += 1
+		if n % one_in != 0:
+			continue
+		var used := {}
+		var mid := Vector3.ZERO
+		for i in cards[r]:
+			used[i] = true
+		for i in used:
+			mid += v[i] / used.size()
+		for i in used:
+			v[i] = mid + (v[i] - mid) * sqrt(one_in)
+		out.append_array(cards[r])
+	print("cards ", cards.size(), " triangles ", ix.size() / 3, " to ", out.size() / 3)
+	return out
+
+static func _top(up: PackedInt32Array, i: int) -> int:
+	while up[i] != i:
+		i = up[i]
+	return i
+
 static func models(path: String) -> Array[ArrayMesh]:
 	var s: Node = load(path).instantiate()
 	var o: Array[ArrayMesh] = []
@@ -105,6 +161,7 @@ func setup(forest: LtwForestData, far_colors: Texture2DArray, far_normals: Textu
 		return
 	clear()
 	data = forest
+	bark.clear()
 	n_trees = data.trees.size()
 	n_plants = plant_list.size()
 	if shader.is_empty():
@@ -122,11 +179,18 @@ func setup(forest: LtwForestData, far_colors: Texture2DArray, far_normals: Textu
 		far_kinds[t] = Vector2(far_info[t].height, far_info[t].radius)
 		far_through[t] = far_info[t].get("through", 0.35)
 	var big := AABB(Vector3.ONE * -data.size, Vector3.ONE * data.size * 2.0)
-	# trees: three detail levels and the shadow of every kind
+	# trees: three detail levels and two shadows of every kind
 	for t in n_trees:
 		var l := models(data.trees[t])
 		for i in 4:
 			_bin(l[mini([0, 1, 2, 2][i], l.size() - 1)], ROOM[i], false, i == 3, big)
+		for s in l[0].get_surface_count():
+			var mat := l[0].surface_get_material(s) as ShaderMaterial
+			if mat and mat.shader.resource_path.ends_with("surface.gdshader") and not bark.has(mat):
+				bark.append(mat)
+				mat.set_shader_parameter("forest_map", density_map)
+				mat.set_shader_parameter("forest_size", data.size)
+		_bin(light(l[mini(2, l.size() - 1)]), ROOM[4], false, true, big)
 	# far away
 	far_mat.shader = load("res://addons/ltw_forest/far_tree.gdshader")
 	far_mat.set_shader_parameter("colors", far_colors)
@@ -251,8 +315,14 @@ func _process(_delta: float) -> void:
 	var hn: int = _keep[0].get_width()
 	p.append_array([n_trees, 1.0 if hide_behind_hills else 0.0, hn, _keep[1].get_width()])
 	var s := sun.global_basis.z if sun else Vector3.UP
-	p.append_array([s.x, s.y, s.z, 0.0])
+	p.append_array([s.x, s.y, s.z, fine_shadows])
+	# the fine shadows are only needed around the camera: with this box Godot leaves them out of the outer steps of the sun's shadow
+	var around := AABB(c - Vector3.ONE * (fine_shadows + 20.0), Vector3.ONE * (fine_shadows + 20.0) * 2.0).expand(c + Vector3.UP * (fine_shadows + 70.0))
+	for t in n_trees:
+		RenderingServer.instance_set_custom_aabb(instances[t * 5 + 3], around)
 	far_mat.set_shader_parameter("to_sun", s)
+	for m in bark:
+		m.set_shader_parameter("forest_shade", trunk_shade * smoothstep(0.005, 0.07, density))
 	far_mat.set_shader_parameter("gloom", lerpf(0.15, 0.62, smoothstep(0.005, 0.07, density))) # a lone tree gets light down to its foot
 	var bytes := p.to_byte_array()
 	bytes.resize(256)
@@ -315,14 +385,14 @@ func _counted(d: PackedByteArray) -> void:
 		var c := mini(counts[i], bins[i].room)
 		if counts[i] > bins[i].room:
 			full += 1
-		if i < n_trees * 4:
-			if i % 4 < 3:
+		if i < n_trees * 5:
+			if i % 5 < 3:
 				m += c
 			tri += c * bins[i].tris
-		elif i >= n_trees * 4 + 2:
+		elif i >= n_trees * 5 + 2:
 			pl += c
 			tri += c * bins[i].tris
-	drawn = {models = m, pictures = counts[n_trees * 4], picture_shadows = counts[n_trees * 4 + 1], plants = pl, model_triangles = tri, lists_full = full}
+	drawn = {models = m, pictures = counts[n_trees * 5], picture_shadows = counts[n_trees * 5 + 1], plants = pl, model_triangles = tri, lists_full = full}
 	# hold the number of triangles: less detail when there are too many, back up slowly
 	var most := most_million_triangles * 1e6
 	if tri > most:

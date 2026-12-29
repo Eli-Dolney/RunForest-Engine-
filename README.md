@@ -4,8 +4,16 @@
 
 An open system for very large forests, inside the normal, free Godot. The graphics card chooses every frame which trees to draw and how. The test world is 4 x 4 km with 10,264,714 trees and comes in five versions: green valley, northern summer, autumn, winter and redwoods. It is an experiment that keeps growing.
 
-![Grassy hill above a forested valley](docs/hill.jpg)
-![Inside the wood](docs/wood.jpg)
+[![Short preview of the forest](docs/preview.webp)](https://github.com/Eli-Dolney/RunForest-Engine-/releases/latest)
+
+**[Watch the full video](https://github.com/Eli-Dolney/RunForest-Engine-/releases/latest)** (50 seconds, 1080p, 60 frames a second, 89 MB). It was filmed on an RTX 4080 frame by frame, with the settings of the game but four times as many pixels for smoother edges, so it is not a live recording. Live speeds are below.
+
+| | |
+|---|---|
+| ![Grassy hill above a forested valley](docs/hill.jpg) | ![Inside the wood](docs/wood.jpg) |
+| ![Over the treetops](docs/valley.jpg) | ![All ten million trees](docs/all.jpg) |
+| ![Autumn](docs/autumn.jpg) | ![Winter](docs/winter.jpg) |
+| ![Redwoods](docs/redwoods.jpg) | |
 
 ## Results
 Measured on an RTX 4080 with an i7-14700K, in a 2560 x 1440 window with 4x edge smoothing, green valley. Frames a second, with the slowest 1% in brackets:
@@ -35,10 +43,10 @@ Slow? Lower "Detail near by", then "All trees up to".
 - **The graphics card chooses** every frame which trees to draw and how. The processor only tells it where the camera is.
 - **One slider:** every tree has a number that says at which density it appears. More density only adds trees; none move.
 - **Far away fewer trees are drawn,** the biggest ones, a little wider. The ground takes the colour of the treetops.
-- **Shadows:** a tree drawn as a model throws the shadow of a light model; further away the pictures, turned to the sun, throw them. Beyond 380 m there are none.
+- **Shadows:** a tree drawn as a model throws the shadow of a lighter model, from 60 m on of a much lighter one; further away the pictures, turned to the sun, throw them. Beyond 380 m there are none.
 - **Grass** is made of real blades, up to 400 for each square metre near by and fewer, wider ones further away, out to 400 m. It follows every slope and moves in the wind. Colour, length and flowers: `grass` in `mixes.json`.
 - **Small plants** are invented around the camera, always the same at the same place.
-- **Light:** every forest has its own sky picture, and the sun stands where it stands in that picture. In the middle of the "Time of day" slider you see exactly that light. Under the trees less light arrives from the sky.
+- **Light:** every forest has its own sky picture, and the sun stands where it stands in that picture. In the middle of the "Time of day" slider you see exactly that light. Under the trees less light arrives from the sky, and trunks inside the forest lie in its shade.
 
 ## Your own forest
 - `forest_demo/mixes.json`: which trees and plants, how often, how big. The forest grows again by itself when this changes.

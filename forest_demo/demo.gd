@@ -130,6 +130,7 @@ func _process(_d: float) -> void:
 			roof += density_image.get_pixelv(q).r * 0.2
 		roof *= smoothstep(0.004, 0.05, forest.density) * (1.0 - smoothstep(6.0, 18.0, c.y - data.height(c.x, c.z)))
 		environment.ambient_light_energy = _ambient * lerpf(1.0, 0.32, roof)
+		forest.trunk_shade = 0.62 * (1.0 - roof) # under the treetops all the light of the sky is already lower
 		environment.tonemap_exposure = _exposure * lerpf(1.0, 1.3, roof)
 
 # only the trunks next to the player can be bumped into

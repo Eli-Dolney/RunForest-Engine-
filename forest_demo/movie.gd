@@ -35,10 +35,10 @@ func go():
 	var layer := CanvasLayer.new()
 	root.add_child(layer)
 	layer.add_child(label)
-	label.position = Vector2(60, 960)
-	label.add_theme_font_size_override("font_size", 44)
+	label.position = Vector2(50, 800) # the project counts in 1600 x 900
+	label.add_theme_font_size_override("font_size", 37)
 	label.add_theme_color_override("font_shadow_color", Color(0, 0, 0, 0.6))
-	label.add_theme_constant_override("shadow_outline_size", 8)
+	label.add_theme_constant_override("shadow_outline_size", 7)
 	for n in arg("stills").split(",", false):
 		var v: Array = STILLS[n]
 		demo.place(Vector2(v[0], v[1]), deg_to_rad(v[3]), v[2])
