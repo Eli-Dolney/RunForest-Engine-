@@ -147,6 +147,13 @@ static func bake(tree: SceneTree, mesh: Mesh) -> Dictionary:
 			im.linear_to_srgb()
 		im.clear_mipmaps()
 		im.convert(Image.FORMAT_RGBA8)
+		clear_feet(im)
 		out["normal" if pass_no == 1 else "color"] = im
 	view.queue_free()
 	return out
+
+# The roots of a tree reach a few pixels into the row of pictures below: seen from above they were little dashes over the crowns.
+static func clear_feet(im: Image) -> void:
+	var high := im.get_height() / EL.size()
+	for e in range(1, EL.size()):
+		im.fill_rect(Rect2i(0, e * high, im.get_width(), high / 32), Color(0, 0, 0, 0))
