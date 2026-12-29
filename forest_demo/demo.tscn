@@ -1,0 +1,91 @@
+[gd_scene load_steps=11 format=3]
+
+[ext_resource type="Script" path="res://forest_demo/demo.gd" id="1"]
+[ext_resource type="Script" path="res://addons/ltw_forest/forest.gd" id="2"]
+[ext_resource type="Script" path="res://forest_demo/player.gd" id="3"]
+[ext_resource type="Script" path="res://forest_demo/panel.gd" id="4"]
+[ext_resource type="Material" path="res://godot/materials/M_Water.tres" id="5"]
+
+[sub_resource type="PanoramaSkyMaterial" id="skymat"]
+
+[sub_resource type="Sky" id="sky"]
+sky_material = SubResource("skymat")
+process_mode = 1
+
+[sub_resource type="Environment" id="env"]
+background_mode = 2
+sky = SubResource("sky")
+ambient_light_source = 3
+ambient_light_sky_contribution = 1.0
+ambient_light_energy = 1.0
+tonemap_mode = 4
+tonemap_exposure = 1.12
+adjustment_enabled = true
+adjustment_contrast = 1.06
+adjustment_saturation = 1.0
+ssao_enabled = true
+ssao_radius = 1.6
+ssao_intensity = 2.0
+fog_enabled = true
+fog_light_color = Color(0.66, 0.74, 0.83, 1)
+fog_density = 0.00022
+fog_aerial_perspective = 0.6
+fog_sky_affect = 0.1
+glow_enabled = true
+glow_intensity = 0.3
+
+[sub_resource type="CapsuleShape3D" id="body"]
+radius = 0.3
+height = 1.8
+
+[sub_resource type="PlaneMesh" id="lake"]
+size = Vector2(4096, 4096)
+
+[node name="ForestDemo" type="Node3D"]
+script = ExtResource("1")
+
+[node name="Forest" type="Node3D" parent="." node_paths=PackedStringArray("sun")]
+script = ExtResource("2")
+sun = NodePath("../Sun")
+
+[node name="Sun" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.57358, 0.45806, -0.67911, 0, 0.82904, 0.55919, 0.81915, -0.32074, 0.47552, 0, 40, 0)
+light_color = Color(1, 0.93, 0.82, 1)
+light_energy = 2.4
+light_angular_distance = 0.4
+shadow_enabled = true
+shadow_bias = 0.06
+shadow_normal_bias = 1.5
+directional_shadow_split_1 = 0.05
+directional_shadow_split_2 = 0.15
+directional_shadow_split_3 = 0.4
+directional_shadow_blend_splits = true
+directional_shadow_max_distance = 380.0
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("env")
+
+[node name="Lake" type="MeshInstance3D" parent="."]
+cast_shadow = 0
+mesh = SubResource("lake")
+surface_material_override/0 = ExtResource("5")
+
+[node name="Player" type="CharacterBody3D" parent="."]
+floor_max_angle = 0.96
+script = ExtResource("3")
+
+[node name="Body" type="CollisionShape3D" parent="Player"]
+position = Vector3(0, 0.9, 0)
+shape = SubResource("body")
+
+[node name="Head" type="Node3D" parent="Player"]
+position = Vector3(0, 1.68, 0)
+
+[node name="Camera" type="Camera3D" parent="Player/Head"]
+current = true
+fov = 65.0
+near = 0.1
+far = 7000.0
+
+[node name="Panel" type="CanvasLayer" parent="."]
+script = ExtResource("4")

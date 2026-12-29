@@ -1,0 +1,50 @@
+[
+ {
+  "height": 22.3712272644043,
+  "radius": 5.0934100151062,
+  "through": 0.0,
+  "tree": "SM_Snow_Tree_WhitePine_Tall"
+ },
+ {
+  "height": 20.3380756378174,
+  "radius": 3.30665040016174,
+  "through": 0.0,
+  "tree": "SM_Snow_Tree_Spruce_Tall"
+ },
+ {
+  "height": 17.5254802703857,
+  "radius": 3.38407683372498,
+  "through": 0.0,
+  "tree": "SM_Snow_Tree_PaperBirch_Tall_Bare"
+ },
+ {
+  "height": 18.5646991729736,
+  "radius": 2.92834138870239,
+  "through": 0.0,
+  "tree": "SM_Snow_Tree_Aspen_Tall_Bare"
+ },
+ {
+  "height": 11.2283515930176,
+  "radius": 2.88514971733093,
+  "through": 0.0,
+  "tree": "SM_Snow_Tree_Spruce_Medium"
+ },
+ {
+  "height": 7.16864776611328,
+  "radius": 2.03198313713074,
+  "through": 0.0,
+  "tree": "SM_Snow_Tree_BalsamFir_Medium"
+ },
+ {
+  "height": 8.93696880340576,
+  "radius": 3.84709143638611,
+  "through": 0.0,
+  "tree": "SM_Snow_Tree_SugarMaple_Medium_Bare"
+ },
+ {
+  "height": 3.59636759757996,
+  "radius": 1.23276782035828,
+  "through": 0.0,
+  "tree": "SM_Snow_Tree_Spruce_Young"
+ }
+]

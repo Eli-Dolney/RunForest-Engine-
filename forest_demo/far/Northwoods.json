@@ -1,0 +1,86 @@
+[
+ {
+  "height": 22.3712272644043,
+  "radius": 5.0934100151062,
+  "through": 0.16,
+  "tree": "SM_Tree_WhitePine_Tall"
+ },
+ {
+  "height": 20.7991008758545,
+  "radius": 4.61791324615479,
+  "through": 0.16,
+  "tree": "SM_Tree_RedPine_Tall"
+ },
+ {
+  "height": 17.4936237335205,
+  "radius": 3.30973362922668,
+  "through": 0.48,
+  "tree": "SM_Tree_PaperBirch_Tall"
+ },
+ {
+  "height": 18.5017852783203,
+  "radius": 3.26814031600952,
+  "through": 0.48,
+  "tree": "SM_Tree_Aspen_Tall"
+ },
+ {
+  "height": 20.3362884521484,
+  "radius": 3.3470458984375,
+  "through": 0.16,
+  "tree": "SM_Tree_Spruce_Tall"
+ },
+ {
+  "height": 16.3046417236328,
+  "radius": 6.83278465270996,
+  "through": 0.48,
+  "tree": "SM_Tree_SugarMaple_Large"
+ },
+ {
+  "height": 7.16307067871094,
+  "radius": 2.04583430290222,
+  "through": 0.16,
+  "tree": "SM_Tree_BalsamFir_Medium"
+ },
+ {
+  "height": 12.3260011672974,
+  "radius": 2.32140970230103,
+  "through": 0.48,
+  "tree": "SM_Tree_Aspen_Slim"
+ },
+ {
+  "height": 11.2268190383911,
+  "radius": 2.88514971733093,
+  "through": 0.16,
+  "tree": "SM_Tree_Spruce_Medium"
+ },
+ {
+  "height": 6.44802045822144,
+  "radius": 1.44781196117401,
+  "through": 0.48,
+  "tree": "SM_Tree_PaperBirch_Young"
+ },
+ {
+  "height": 12.2488718032837,
+  "radius": 3.36387538909912,
+  "through": 0.16,
+  "tree": "SM_Tree_WhitePine_Medium"
+ },
+ {
+  "height": 2.05265617370605,
+  "radius": 0.816779315471649,
+  "through": 0.16,
+  "tree": "SM_Tree_BalsamFir_Young"
+ },
+ {
+  "height": 3.59557318687439,
+  "radius": 1.23276782035828,
+  "through": 0.16,
+  "tree": "SM_Tree_Spruce_Young"
+ },
+ {
+  "height": 4.11013412475586,
+  "radius": 1.51546370983124,
+  "through": 0.16,
+  "tree": "SM_Tree_WhitePine_Young"
+ }
+]

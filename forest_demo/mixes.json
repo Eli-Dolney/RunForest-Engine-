@@ -1,0 +1,768 @@
+{
+ "GreenValley": {
+  "big": {
+   "res://FBX/Trees_Minnesota/SM_Tree_SugarMaple_Large.fbx": [
+    3.2,
+    0.85,
+    1.2
+   ],
+   "res://FBX/Trees_Minnesota/SM_Tree_BurOak_Grand.fbx": [
+    1.4,
+    0.75,
+    1.05
+   ],
+   "res://FBX/Trees_Minnesota/SM_Tree_Elm_Street.fbx": [
+    1.4,
+    0.8,
+    1.05
+   ],
+   "res://FBX/Trees_Minnesota/SM_Tree_PaperBirch_Clump.fbx": [
+    0.7,
+    0.85,
+    1.15
+   ],
+   "res://FBX/Trees_Minnesota/SM_Tree_Aspen_Tall.fbx": [
+    1.0,
+    0.85,
+    1.1
+   ],
+   "res://FBX/Trees_Minnesota/SM_Tree_WhitePine_Tall.fbx": [
+    0.35,
+    0.85,
+    1.1
+   ],
+   "res://FBX/Trees_Minnesota/SM_Tree_Elm_Open.fbx": [
+    0.9,
+    0.85,
+    1.25
+   ]
+  },
+  "middle": {
+   "res://FBX/Trees_Minnesota/SM_Tree_SugarMaple_Medium.fbx": [
+    3,
+    0.7,
+    1.2
+   ],
+   "res://FBX/Trees_Minnesota/SM_Tree_Aspen_Slim.fbx": [
+    1.2,
+    0.7,
+    1.1
+   ],
+   "res://FBX/Trees_Minnesota/SM_Tree_PaperBirch_Young.fbx": [
+    1.5,
+    0.9,
+    1.4
+   ]
+  },
+  "small": {
+   "res://FBX/Trees_Minnesota/SM_Tree_SugarMaple_Medium.fbx": [
+    3,
+    0.2,
+    0.45
+   ],
+   "res://FBX/Trees_Minnesota/SM_Tree_PaperBirch_Young.fbx": [
+    1.6,
+    0.3,
+    0.7
+   ],
+   "res://FBX/Trees_Minnesota/SM_Tree_BalsamFir_Young.fbx": [
+    0.5,
+    0.35,
+    1.0
+   ]
+  },
+  "ground": [
+   "res://godot/materials/M_GroundLeaves.tres",
+   "res://godot/materials/M_GroundMoss.tres",
+   "res://godot/materials/M_GroundPrairie.tres",
+   "res://godot/materials/M_RockGranite.tres",
+   "res://godot/materials/M_GroundCobble.tres"
+  ],
+  "canopy": "2f4420",
+  "meadow": "5f7a2c",
+  "plants": {
+   "res://FBX/Plants/SM_Fern_Ostrich.fbx": [
+    0.1,
+    0,
+    0.6,
+    1.0
+   ],
+   "res://FBX/Plants/SM_Fern_Bracken.fbx": [
+    0.1,
+    0.004,
+    0.6,
+    1.0
+   ],
+   "res://FBX/Plants/SM_Bush_Hazel_Small.fbx": [
+    0.05,
+    0.004,
+    0.6,
+    1.3
+   ],
+   "res://FBX/Plants/SM_Cover_Bunchberry_1m.fbx": [
+    0.12,
+    0,
+    0.8,
+    1.4
+   ],
+   "res://FBX/Cliffs_and_Rocks/SM_Rock_Granite_Small_A.fbx": [
+    0.008,
+    0.004,
+    0.5,
+    1.6
+   ],
+   "res://FBX/Plants/SM_Meadow_BunnyTail.fbx": [
+    0,
+    0.36,
+    0.7,
+    1.2
+   ],
+   "res://FBX/Plants/SM_Meadow_OxeyeDaisy.fbx": [
+    0,
+    0.096,
+    0.5,
+    0.9
+   ],
+   "res://FBX/Plants/SM_Meadow_SeedGrass.fbx": [
+    0.01,
+    0.24,
+    0.8,
+    1.35
+   ],
+   "res://FBX/Plants/SM_Meadow_LushGrass.fbx": [
+    0.05,
+    0.16,
+    0.8,
+    1.4
+   ],
+   "res://FBX/Plants/SM_Meadow_Buttercup.fbx": [
+    0,
+    0.12,
+    0.8,
+    1.3
+   ],
+   "res://FBX/Plants/SM_Meadow_WhiteClover.fbx": [
+    0.03,
+    0.098,
+    0.6,
+    1.0
+   ],
+   "res://FBX/Plants/SM_Meadow_Dock.fbx": [
+    0.02,
+    0.04,
+    0.7,
+    1.2
+   ],
+   "res://FBX/Plants/SM_Meadow_Fescue.fbx": [
+    0.03,
+    0.08,
+    0.8,
+    1.3
+   ]
+  },
+  "light": {
+   "sky": "res://godot/sky/sky_lake_summer.hdr",
+   "sun_height": 38,
+   "sun_turn": -55,
+   "exposure": 1.2,
+   "ambient": 1.0,
+   "mist": [
+    0.62,
+    0.74,
+    0.9
+   ],
+   "sun": [
+    1,
+    0.95,
+    0.87
+   ],
+   "sun_energy": 3.2
+  },
+  "grass": {
+   "tall": 0.75,
+   "root_color": "22350e",
+   "tip_color": "76933a",
+   "dry_color": "a59c58",
+   "flowers": 1.0,
+   "under_trees": 0.05
+  }
+ },
+ "Northwoods": {
+  "big": {
+   "res://FBX/Trees_Minnesota/SM_Tree_WhitePine_Tall.fbx": [
+    3,
+    0.85,
+    1.25
+   ],
+   "res://FBX/Trees_Minnesota/SM_Tree_RedPine_Tall.fbx": [
+    2.5,
+    0.85,
+    1.15
+   ],
+   "res://FBX/Trees_Minnesota/SM_Tree_PaperBirch_Tall.fbx": [
+    2.2,
+    0.85,
+    1.15
+   ],
+   "res://FBX/Trees_Minnesota/SM_Tree_Aspen_Tall.fbx": [
+    2,
+    0.85,
+    1.15
+   ],
+   "res://FBX/Trees_Minnesota/SM_Tree_Spruce_Tall.fbx": [
+    3,
+    0.8,
+    1.2
+   ],
+   "res://FBX/Trees_Minnesota/SM_Tree_SugarMaple_Large.fbx": [
+    1.2,
+    0.8,
+    1.1
+   ]
+  },
+  "middle": {
+   "res://FBX/Trees_Minnesota/SM_Tree_BalsamFir_Medium.fbx": [
+    3,
+    0.7,
+    1.2
+   ],
+   "res://FBX/Trees_Minnesota/SM_Tree_Aspen_Slim.fbx": [
+    2,
+    0.7,
+    1.1
+   ],
+   "res://FBX/Trees_Minnesota/SM_Tree_Spruce_Medium.fbx": [
+    2,
+    0.7,
+    1.1
+   ],
+   "res://FBX/Trees_Minnesota/SM_Tree_PaperBirch_Young.fbx": [
+    1,
+    0.8,
+    1.3
+   ],
+   "res://FBX/Trees_Minnesota/SM_Tree_WhitePine_Medium.fbx": [
+    1.5,
+    0.7,
+    1.1
+   ]
+  },
+  "small": {
+   "res://FBX/Trees_Minnesota/SM_Tree_BalsamFir_Young.fbx": [
+    3,
+    0.35,
+    1.1
+   ],
+   "res://FBX/Trees_Minnesota/SM_Tree_Spruce_Young.fbx": [
+    2.5,
+    0.35,
+    1.1
+   ],
+   "res://FBX/Trees_Minnesota/SM_Tree_WhitePine_Young.fbx": [
+    1.5,
+    0.3,
+    0.8
+   ],
+   "res://FBX/Trees_Minnesota/SM_Tree_PaperBirch_Young.fbx": [
+    1,
+    0.3,
+    0.7
+   ]
+  },
+  "ground": [
+   "res://godot/materials/M_GroundPine.tres",
+   "res://godot/materials/M_GroundMoss.tres",
+   "res://godot/materials/M_GroundPrairie.tres",
+   "res://godot/materials/M_RockGranite.tres",
+   "res://godot/materials/M_GroundCobble.tres"
+  ],
+  "canopy": "26331d",
+  "plants": {
+   "res://FBX/Plants/SM_Fern_Bracken.fbx": [
+    0.16,
+    0.02,
+    0.7,
+    1.2
+   ],
+   "res://FBX/Plants/SM_Fern_Ostrich.fbx": [
+    0.07,
+    0,
+    0.7,
+    1.1
+   ],
+   "res://FBX/Plants/SM_Cover_Bunchberry_1m.fbx": [
+    0.14,
+    0.02,
+    0.8,
+    1.4
+   ],
+   "res://FBX/Plants/SM_Flower_Goldenrod.fbx": [
+    0,
+    0.1,
+    0.8,
+    1.2
+   ],
+   "res://FBX/Plants/SM_Bush_Hazel_Small.fbx": [
+    0.03,
+    0.02,
+    0.7,
+    1.3
+   ],
+   "res://FBX/Cliffs_and_Rocks/SM_Rock_Granite_Small_A.fbx": [
+    0.012,
+    0.012,
+    0.5,
+    1.8
+   ],
+   "res://FBX/Plants/SM_Meadow_BunnyTail.fbx": [
+    0,
+    0.18,
+    0.7,
+    1.2
+   ],
+   "res://FBX/Plants/SM_Meadow_OxeyeDaisy.fbx": [
+    0,
+    0.048,
+    0.5,
+    0.9
+   ],
+   "res://FBX/Plants/SM_Meadow_SeedGrass.fbx": [
+    0.01,
+    0.12,
+    0.8,
+    1.35
+   ],
+   "res://FBX/Plants/SM_Meadow_LushGrass.fbx": [
+    0.05,
+    0.08,
+    0.8,
+    1.4
+   ],
+   "res://FBX/Plants/SM_Meadow_Buttercup.fbx": [
+    0,
+    0.06,
+    0.8,
+    1.3
+   ],
+   "res://FBX/Plants/SM_Meadow_WhiteClover.fbx": [
+    0.03,
+    0.049,
+    0.6,
+    1.0
+   ],
+   "res://FBX/Plants/SM_Meadow_Dock.fbx": [
+    0.02,
+    0.02,
+    0.7,
+    1.2
+   ],
+   "res://FBX/Plants/SM_Meadow_Fescue.fbx": [
+    0.03,
+    0.04,
+    0.8,
+    1.3
+   ]
+  },
+  "meadow": "52682c",
+  "light": {
+   "sky": "res://godot/sky/sky_lake_summer.hdr",
+   "sun_height": 43,
+   "sun_turn": -55,
+   "exposure": 1.15,
+   "ambient": 1.0,
+   "mist": [
+    0.68,
+    0.74,
+    0.8
+   ],
+   "sun": [
+    1,
+    0.95,
+    0.87
+   ],
+   "sun_energy": 2.7
+  },
+  "grass": {
+   "tall": 0.5,
+   "root_color": "2e4212",
+   "tip_color": "7d9440",
+   "dry_color": "b5ae66",
+   "flowers": 0.4,
+   "under_trees": 0.05
+  }
+ },
+ "NorthwoodsAutumn": {
+  "big": {
+   "res://FBX/Trees_Minnesota/SM_Tree_WhitePine_Tall.fbx": [
+    1.6,
+    0.85,
+    1.25
+   ],
+   "res://FBX/Trees_Minnesota/SM_Tree_SugarMaple_Large_Autumn.fbx": [
+    3,
+    0.8,
+    1.15
+   ],
+   "res://FBX/Trees_Minnesota/SM_Tree_PaperBirch_Clump_Gold.fbx": [
+    2,
+    0.85,
+    1.15
+   ],
+   "res://FBX/Trees_Minnesota/SM_Tree_Aspen_Tall_Gold.fbx": [
+    3,
+    0.85,
+    1.15
+   ],
+   "res://FBX/Trees_Minnesota/SM_Tree_Spruce_Tall.fbx": [
+    1.8,
+    0.8,
+    1.2
+   ],
+   "res://FBX/Trees_Minnesota/SM_Tree_BurOak_Grand_Russet.fbx": [
+    0.5,
+    0.7,
+    0.95
+   ]
+  },
+  "middle": {
+   "res://FBX/Trees_Minnesota/SM_Tree_SugarMaple_Medium_Autumn.fbx": [
+    2,
+    0.7,
+    1.1
+   ],
+   "res://FBX/Trees_Minnesota/SM_Tree_Aspen_Slim_Gold.fbx": [
+    3,
+    0.7,
+    1.1
+   ],
+   "res://FBX/Trees_Minnesota/SM_Tree_BalsamFir_Medium.fbx": [
+    2,
+    0.7,
+    1.1
+   ],
+   "res://FBX/Trees_Minnesota/SM_Tree_Spruce_Medium.fbx": [
+    1,
+    0.7,
+    1.1
+   ]
+  },
+  "small": {
+   "res://FBX/Trees_Minnesota/SM_Tree_BalsamFir_Young.fbx": [
+    2.5,
+    0.35,
+    1.1
+   ],
+   "res://FBX/Trees_Minnesota/SM_Tree_Spruce_Young.fbx": [
+    2,
+    0.35,
+    1.1
+   ],
+   "res://FBX/Trees_Minnesota/SM_Tree_SugarMaple_Medium_Autumn.fbx": [
+    1.5,
+    0.2,
+    0.4
+   ],
+   "res://FBX/Trees_Minnesota/SM_Tree_Aspen_Slim_Gold.fbx": [
+    1.5,
+    0.25,
+    0.45
+   ]
+  },
+  "ground": [
+   "res://godot/materials/M_GroundLeaves.tres",
+   "res://godot/materials/M_GroundPine.tres",
+   "res://godot/materials/M_GroundPrairie.tres",
+   "res://godot/materials/M_RockGranite.tres",
+   "res://godot/materials/M_GroundCobble.tres"
+  ],
+  "canopy": "4a3a1e",
+  "plants": {
+   "res://FBX/Plants/SM_Fern_Bracken.fbx": [
+    0.08,
+    0.02,
+    0.7,
+    1.1
+   ],
+   "res://FBX/Plants/SM_Litter_Maple_2m.fbx": [
+    0.14,
+    0.02,
+    0.8,
+    1.3
+   ],
+   "res://FBX/Plants/SM_Litter_BirchAspen_2m.fbx": [
+    0.12,
+    0.02,
+    0.8,
+    1.3
+   ],
+   "res://FBX/Plants/SM_Grass_LittleBluestem_Patch.fbx": [
+    0.02,
+    0.35,
+    0.7,
+    1.2
+   ],
+   "res://FBX/Plants/SM_Flower_Goldenrod.fbx": [
+    0,
+    0.06,
+    0.8,
+    1.2
+   ],
+   "res://FBX/Plants/SM_Bush_Sumac_Small.fbx": [
+    0.03,
+    0.02,
+    0.7,
+    1.3
+   ],
+   "res://FBX/Cliffs_and_Rocks/SM_Rock_Granite_Small_A.fbx": [
+    0.012,
+    0.012,
+    0.5,
+    1.8
+   ]
+  },
+  "meadow": "8a6a35",
+  "light": {
+   "sky": "res://godot/sky/sky_lake_autumn.hdr",
+   "sun_height": 22,
+   "sun_turn": -60,
+   "exposure": 1.35,
+   "ambient": 1.0,
+   "mist": [
+    0.68,
+    0.74,
+    0.8
+   ],
+   "sun": [
+    1,
+    0.86,
+    0.68
+   ],
+   "sun_energy": 2.6
+  }
+ },
+ "NorthwoodsWinter": {
+  "big": {
+   "res://FBX/Winter/SM_Snow_Tree_WhitePine_Tall.fbx": [
+    3,
+    0.85,
+    1.2
+   ],
+   "res://FBX/Winter/SM_Snow_Tree_Spruce_Tall.fbx": [
+    4,
+    0.8,
+    1.2
+   ],
+   "res://FBX/Winter/SM_Snow_Tree_PaperBirch_Tall_Bare.fbx": [
+    2,
+    0.85,
+    1.15
+   ],
+   "res://FBX/Winter/SM_Snow_Tree_Aspen_Tall_Bare.fbx": [
+    2,
+    0.85,
+    1.15
+   ]
+  },
+  "middle": {
+   "res://FBX/Winter/SM_Snow_Tree_Spruce_Medium.fbx": [
+    3,
+    0.7,
+    1.15
+   ],
+   "res://FBX/Winter/SM_Snow_Tree_BalsamFir_Medium.fbx": [
+    3,
+    0.7,
+    1.15
+   ],
+   "res://FBX/Winter/SM_Snow_Tree_SugarMaple_Medium_Bare.fbx": [
+    1,
+    0.7,
+    1.0
+   ]
+  },
+  "small": {
+   "res://FBX/Winter/SM_Snow_Tree_Spruce_Young.fbx": [
+    4,
+    0.35,
+    1.1
+   ],
+   "res://FBX/Winter/SM_Snow_Tree_BalsamFir_Medium.fbx": [
+    1.5,
+    0.22,
+    0.45
+   ]
+  },
+  "ground": [
+   "res://godot/materials/M_GroundSnow.tres",
+   "res://godot/materials/M_GroundSnow.tres",
+   "res://godot/materials/M_GroundSnow.tres",
+   "res://godot/materials/M_RockGranite.tres",
+   "res://godot/materials/M_GroundSnow.tres"
+  ],
+  "canopy": "6f7a82",
+  "plants": {
+   "res://FBX/Winter/SM_Snow_Bush_Bare.fbx": [
+    0.04,
+    0.03,
+    0.6,
+    1.2
+   ],
+   "res://FBX/Winter/SM_Snow_Rock_Granite_Medium.fbx": [
+    0.004,
+    0.004,
+    0.4,
+    1.0
+   ],
+   "res://FBX/Winter/SM_Snow_Stump_Pine.fbx": [
+    0.004,
+    0,
+    0.7,
+    1.1
+   ]
+  },
+  "meadow": "c4ccd4",
+  "ice": true,
+  "light": {
+   "sky": "res://godot/sky/sky_lake_winter.hdr",
+   "sun_height": 19,
+   "sun_turn": -60,
+   "exposure": 1.02,
+   "ambient": 0.9,
+   "mist": [
+    0.7,
+    0.78,
+    0.88
+   ],
+   "sun": [
+    1,
+    0.9,
+    0.78
+   ],
+   "sun_energy": 2.4
+  }
+ },
+ "Redwood": {
+  "big": {
+   "res://FBX/Trees_San_Francisco/SM_Tree_Redwood_Giant.fbx": [
+    1.2,
+    0.85,
+    1.1
+   ],
+   "res://FBX/Trees_San_Francisco/SM_Tree_Redwood_Tall.fbx": [
+    4,
+    0.85,
+    1.2
+   ],
+   "res://FBX/Trees_San_Francisco/SM_Tree_Redwood_Tall_B.fbx": [
+    4,
+    0.85,
+    1.2
+   ],
+   "res://FBX/Trees_San_Francisco/SM_Tree_DouglasFir_Tall.fbx": [
+    2,
+    0.85,
+    1.15
+   ]
+  },
+  "middle": {
+   "res://FBX/Trees_San_Francisco/SM_Tree_Redwood_Medium.fbx": [
+    3,
+    0.7,
+    1.1
+   ],
+   "res://FBX/Trees_San_Francisco/SM_Tree_BayLaurel.fbx": [
+    1.6,
+    0.7,
+    1.1
+   ],
+   "res://FBX/Trees_San_Francisco/SM_Tree_Madrone.fbx": [
+    0.8,
+    0.7,
+    1.1
+   ]
+  },
+  "small": {
+   "res://FBX/Trees_San_Francisco/SM_Tree_Redwood_Young.fbx": [
+    4,
+    0.3,
+    1.1
+   ],
+   "res://FBX/Trees_San_Francisco/SM_Tree_BayLaurel.fbx": [
+    1.2,
+    0.2,
+    0.45
+   ]
+  },
+  "ground": [
+   "res://godot/materials/M_GroundRedwood.tres",
+   "res://godot/materials/M_GroundMoss.tres",
+   "res://godot/materials/M_GroundCoast.tres",
+   "res://godot/materials/M_RockCoast.tres",
+   "res://godot/materials/M_GroundCobble.tres"
+  ],
+  "canopy": "1f2d1a",
+  "plants": {
+   "res://FBX/Plants/SM_Fern_Sword.fbx": [
+    0.28,
+    0.03,
+    0.7,
+    1.4
+   ],
+   "res://FBX/Plants/SM_Cover_Sorrel_1m.fbx": [
+    0.22,
+    0.02,
+    0.8,
+    1.4
+   ],
+   "res://FBX/Plants/SM_Litter_Redwood_2m.fbx": [
+    0.1,
+    0,
+    0.8,
+    1.2
+   ],
+   "res://FBX/Plants/SM_Grass_GoldenOat_Patch.fbx": [
+    0,
+    0.3,
+    0.7,
+    1.2
+   ],
+   "res://FBX/Plants/SM_Bush_Rhododendron_Small.fbx": [
+    0.02,
+    0.02,
+    0.7,
+    1.3
+   ],
+   "res://FBX/Plants/SM_Flower_Poppy_Patch.fbx": [
+    0,
+    0.05,
+    0.8,
+    1.2
+   ],
+   "res://FBX/Cliffs_and_Rocks/SM_Rock_Coast_Small_A.fbx": [
+    0.01,
+    0.01,
+    0.5,
+    1.8
+   ]
+  },
+  "meadow": "8f8245",
+  "light": {
+   "sky": "res://godot/sky/sky_redwood_grove.hdr",
+   "sun_height": 50,
+   "sun_turn": 152,
+   "exposure": 1.25,
+   "ambient": 0.8,
+   "mist": [
+    0.6,
+    0.68,
+    0.62
+   ],
+   "sun": [
+    1,
+    0.93,
+    0.82
+   ],
+   "sun_energy": 4.0
+  }
+ }
+}

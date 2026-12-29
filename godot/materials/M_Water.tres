@@ -1,0 +1,23 @@
+[gd_resource type="ShaderMaterial" load_steps=2 format=3]
+
+[ext_resource type="Shader" path="../shaders/nwb_water.gdshader" id="0"]
+
+[sub_resource type="FastNoiseLite" id="n"]
+noise_type = 0
+frequency = 0.012
+fractal_octaves = 4
+
+[sub_resource type="NoiseTexture2D" id="w"]
+width = 512
+height = 512
+seamless = true
+as_normal_map = true
+bump_strength = 6.0
+generate_mipmaps = true
+noise = SubResource("n")
+
+[resource]
+resource_name = "M_Water"
+render_priority = 0
+shader = ExtResource("0")
+shader_parameter/waves = SubResource("w")

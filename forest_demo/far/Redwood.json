@@ -1,0 +1,50 @@
+[
+ {
+  "height": 58.8071479797363,
+  "radius": 7.55986785888672,
+  "through": 0.16,
+  "tree": "SM_Tree_Redwood_Giant"
+ },
+ {
+  "height": 42.6211891174316,
+  "radius": 6.44951295852661,
+  "through": 0.16,
+  "tree": "SM_Tree_Redwood_Tall"
+ },
+ {
+  "height": 36.5482063293457,
+  "radius": 6.36333751678467,
+  "through": 0.16,
+  "tree": "SM_Tree_Redwood_Tall_B"
+ },
+ {
+  "height": 38.5682067871094,
+  "radius": 5.89276075363159,
+  "through": 0.48,
+  "tree": "SM_Tree_DouglasFir_Tall"
+ },
+ {
+  "height": 20.3557586669922,
+  "radius": 3.84430050849915,
+  "through": 0.16,
+  "tree": "SM_Tree_Redwood_Medium"
+ },
+ {
+  "height": 10.8357410430908,
+  "radius": 4.8833589553833,
+  "through": 0.48,
+  "tree": "SM_Tree_BayLaurel"
+ },
+ {
+  "height": 10.1952047348022,
+  "radius": 4.83373689651489,
+  "through": 0.48,
+  "tree": "SM_Tree_Madrone"
+ },
+ {
+  "height": 7.1803297996521,
+  "radius": 2.22958874702454,
+  "through": 0.16,
+  "tree": "SM_Tree_Redwood_Young"
+ }
+]

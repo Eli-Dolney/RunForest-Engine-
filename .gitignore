@@ -1,0 +1,6 @@
+.godot/
+*.tmp
+forest_speed.txt
+forest_profile.txt
+__pycache__/
+_parts/

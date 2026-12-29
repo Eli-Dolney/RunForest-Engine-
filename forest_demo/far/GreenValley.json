@@ -1,0 +1,68 @@
+[
+ {
+  "height": 16.3046417236328,
+  "radius": 6.83278465270996,
+  "through": 0.48,
+  "tree": "SM_Tree_SugarMaple_Large"
+ },
+ {
+  "height": 16.1327648162842,
+  "radius": 9.73737239837646,
+  "through": 0.48,
+  "tree": "SM_Tree_BurOak_Grand"
+ },
+ {
+  "height": 19.0598220825195,
+  "radius": 7.28408193588257,
+  "through": 0.48,
+  "tree": "SM_Tree_Elm_Street"
+ },
+ {
+  "height": 14.5138120651245,
+  "radius": 4.63524150848389,
+  "through": 0.48,
+  "tree": "SM_Tree_PaperBirch_Clump"
+ },
+ {
+  "height": 18.5017852783203,
+  "radius": 3.26814031600952,
+  "through": 0.48,
+  "tree": "SM_Tree_Aspen_Tall"
+ },
+ {
+  "height": 22.3712272644043,
+  "radius": 5.0934100151062,
+  "through": 0.16,
+  "tree": "SM_Tree_WhitePine_Tall"
+ },
+ {
+  "height": 13.7571067810059,
+  "radius": 6.48995018005371,
+  "through": 0.48,
+  "tree": "SM_Tree_Elm_Open"
+ },
+ {
+  "height": 8.95802879333496,
+  "radius": 3.89764523506165,
+  "through": 0.48,
+  "tree": "SM_Tree_SugarMaple_Medium"
+ },
+ {
+  "height": 12.3260011672974,
+  "radius": 2.32140970230103,
+  "through": 0.48,
+  "tree": "SM_Tree_Aspen_Slim"
+ },
+ {
+  "height": 6.44802045822144,
+  "radius": 1.44781196117401,
+  "through": 0.48,
+  "tree": "SM_Tree_PaperBirch_Young"
+ },
+ {
+  "height": 2.05265617370605,
+  "radius": 0.816779315471649,
+  "through": 0.16,
+  "tree": "SM_Tree_BalsamFir_Young"
+ }
+]

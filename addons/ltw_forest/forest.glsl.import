@@ -1,0 +1,14 @@
+[remap]
+
+importer="glsl"
+type="RDShaderFile"
+uid="uid://doachbmu4lloj"
+path="res://.godot/imported/forest.glsl-f5d5edd4780c1f7a16d3e9dc603f41b6.res"
+
+[deps]
+
+source_file="res://addons/ltw_forest/forest.glsl"
+dest_files=["res://.godot/imported/forest.glsl-f5d5edd4780c1f7a16d3e9dc603f41b6.res"]
+
+[params]
+

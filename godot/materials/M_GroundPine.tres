@@ -1,0 +1,18 @@
+[gd_resource type="ShaderMaterial" load_steps=5 format=3]
+
+[ext_resource type="Shader" path="../shaders/nwb_surface.gdshader" id="0"]
+[ext_resource type="Texture2D" path="../../Textures/1K/T_GroundPine_BaseColor.png" id="1"]
+[ext_resource type="Texture2D" path="../../Textures/1K/T_GroundPine_Normal.png" id="2"]
+[ext_resource type="Texture2D" path="../../Textures/1K/T_GroundPine_MaskMap.png" id="3"]
+
+[resource]
+resource_name = "M_GroundPine"
+render_priority = 0
+shader = ExtResource("0")
+shader_parameter/base_color = ExtResource("1")
+shader_parameter/normal_map = ExtResource("2")
+shader_parameter/mask_map = ExtResource("3")
+shader_parameter/wind_strength = 0.0
+shader_parameter/variation = 0.0
+shader_parameter/untile = 0.8
+shader_parameter/macro = 0.55

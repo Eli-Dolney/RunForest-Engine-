@@ -1,0 +1,19 @@
+[gd_resource type="ShaderMaterial" load_steps=6 format=3]
+
+[ext_resource type="Shader" path="../shaders/nwb_surface.gdshader" id="0"]
+[ext_resource type="Texture2D" path="../../Textures/1K/T_WoodSnag_BaseColor.png" id="1"]
+[ext_resource type="Texture2D" path="../../Textures/1K/T_WoodSnag_Normal.png" id="2"]
+[ext_resource type="Texture2D" path="../../Textures/1K/T_WoodSnag_MaskMap.png" id="3"]
+[ext_resource type="Texture2D" path="../../Textures/1K/T_GroundMoss_BaseColor.png" id="4"]
+
+[resource]
+resource_name = "M_WoodSnag"
+render_priority = 0
+shader = ExtResource("0")
+shader_parameter/base_color = ExtResource("1")
+shader_parameter/normal_map = ExtResource("2")
+shader_parameter/mask_map = ExtResource("3")
+shader_parameter/cover_color = ExtResource("4")
+shader_parameter/cover_top = 0.35
+shader_parameter/cover_foot = 0.5
+shader_parameter/cover_height = 0.7
