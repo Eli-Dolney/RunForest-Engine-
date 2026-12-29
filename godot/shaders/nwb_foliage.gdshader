@@ -34,8 +34,8 @@ void fragment() {
 	if (PROJECTION_MATRIX[3][3] < 0.5) { // not while drawing the shadow of the sun
 		float away = length(VERTEX);
 		float side_on = abs(dot(flat_n, VERTEX / away));
-		float beside = 1.0 - smoothstep(1.5, 4.5, away); // right beside the camera a card seen from the side turns into long streaks, so it goes earlier
-		a *= mix(1.0, smoothstep(mix(0.02, 0.16, beside), mix(0.12, 0.42, beside), side_on), edge_fade * (1.0 - smoothstep(10.0, 28.0, away)));
+		float beside = 1.0 - 0.45 * smoothstep(2.0, 10.0, away); // a card seen from the side turns into long streaks, worst right beside the camera
+		a *= mix(1.0, smoothstep(mix(0.02, 0.16, beside), mix(0.12, 0.42, beside), side_on), edge_fade * (1.0 - smoothstep(35.0, 80.0, away)));
 	}
 	if (!FRONT_FACING) {
 		NORMAL = -NORMAL; // the normals follow the shape of the crown, so they stay the same on both sides of a leaf

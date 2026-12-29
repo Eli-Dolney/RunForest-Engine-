@@ -6,26 +6,26 @@ An open system for very large forests, inside the normal, free Godot. The graphi
 
 [![Short preview of the forest](docs/preview.webp)](https://github.com/Eli-Dolney/RunForest-Engine-/raw/video/runforest_1080p60.mp4)
 
-**[Watch the full video](https://github.com/Eli-Dolney/RunForest-Engine-/raw/video/runforest_1080p60.mp4)** (50 seconds, 1080p, 60 frames a second, 89 MB). It was filmed on an RTX 4080 frame by frame, with the settings of the game but four times as many pixels for smoother edges, so it is not a live recording. Live speeds are below.
+**[Watch the full video](https://github.com/Eli-Dolney/RunForest-Engine-/raw/video/runforest_1080p60.mp4)** (50 seconds, 1080p, 60 frames a second, 89 MB). It was filmed on an RTX 4080 frame by frame, with the settings of the game but four times as many pixels for smoother edges, so it is not a live recording. Live speeds are below. The pictures below (except the redwoods) are newer than the film: calmer birch trunks and crisper treetops.
 
 | | |
 |---|---|
 | ![Grassy hill above a forested valley](docs/hill.jpg) | ![Inside the wood](docs/wood.jpg) |
 | ![Over the treetops](docs/valley.jpg) | ![All ten million trees](docs/all.jpg) |
 | ![Autumn](docs/autumn.jpg) | ![Winter](docs/winter.jpg) |
-| ![Redwoods](docs/redwoods.jpg) | |
+| ![Northern summer](docs/northwoods.jpg) | ![Redwoods](docs/redwoods.jpg) |
 
 ## Results
 Measured on an RTX 4080 with an i7-14700K, in a 2560 x 1440 window with 4x edge smoothing, green valley. Frames a second, with the slowest 1% in brackets:
 
 | Place | 111,463 trees | 830,670 trees | 2.57 million trees | 10.26 million trees |
 |---|---|---|---|---|
-| High above the forest | 396 (313) | 255 (204) | 223 (188) | 210 (181) |
-| On a ridge | 327 (272) | 223 (189) | 208 (175) | 194 (165) |
-| At the lake | 192 (164) | 154 (128) | 177 (154) | 154 (128) |
-| On the grassy hill | 181 (152) | 148 (128) | 147 (120) | 137 (116) |
-| In a meadow | 182 (157) | 151 (127) | 134 (112) | 117 (99) |
-| Inside the thick wood | 129 (108) | 109 (93) | 121 (103) | 106 (92) |
+| High above the forest | 391 (336) | 253 (210) | 220 (181) | 208 (176) |
+| On a ridge | 327 (285) | 223 (184) | 208 (168) | 193 (153) |
+| At the lake | 191 (164) | 153 (131) | 175 (153) | 152 (126) |
+| On the grassy hill | 181 (153) | 148 (124) | 147 (123) | 138 (118) |
+| In a meadow | 180 (152) | 150 (135) | 133 (119) | 117 (101) |
+| Inside the thick wood | 130 (112) | 109 (95) | 121 (102) | 106 (93) |
 
 The numbers are the trees standing in the world. Most graphics memory seen was 5 GB, counting everything open on the computer. Press **B** to measure your own; other cards are not tested yet, so your `forest_speed.txt` is very welcome as an issue.
 

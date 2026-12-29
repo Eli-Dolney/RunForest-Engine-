@@ -11,6 +11,7 @@ uniform float variation = 0.16;
 uniform float self_shade = 0.52; // share of the sun that reaches a leaf through its own crown
 uniform float level = 0.85;  // makes the pictures as bright as the models
 uniform float level_needles = 0.62; // needle trees have more dark gaps than a picture can show
+uniform float crisp : hint_range(0.0, 1.5) = 0.8; // brings out the clusters of leaves, which a small picture flattens
 uniform float gloom = 0.62;   // how dark it is low down between the trees
 uniform vec3 to_sun = vec3(0.0, 1.0, 0.0);
 const float EL[4] = {0.0, 0.3839724, 0.7853982, 1.3089969};
@@ -72,6 +73,9 @@ void fragment() {
 	ALPHA = c.a * (1.0 + mip * 0.12); // small versions of the picture lose thin leaves: give them back
 	ALPHA_SCISSOR_THRESHOLD = cut;
 	vec3 col = c.rgb / max(c.a, 0.05); // premultiplied pictures
+	vec4 wide_c = textureLod(colors, mixing < 0.5 ? ua : ub, mip + 2.5);
+	vec3 weight = vec3(0.3, 0.59, 0.11);
+	col *= mix(1.0, clamp(dot(col, weight) / max(dot(wide_c.rgb, weight) / max(wide_c.a, 0.05), 0.002), 0.45, 1.8), crisp * (1.0 - smoothstep(2.0, 4.0, mip))); // not for the furthest trees, which would flicker
 	float tone = 1.0 + (what.w - 0.5) * 2.0 * variation;
 	col *= tone;
 	col.r *= 1.0 + (fract(what.w * 7.13) - 0.5) * variation;
