@@ -20,12 +20,12 @@ Measured on an RTX 4080 with an i7-14700K, in a 2560 x 1440 window with 4x edge 
 
 | Place | 111,463 trees | 830,670 trees | 2.57 million trees | 10.26 million trees |
 |---|---|---|---|---|
-| High above the forest | 380 (296) | 249 (208) | 219 (186) | 206 (179) |
-| On a ridge | 317 (253) | 219 (192) | 204 (178) | 188 (169) |
-| At the lake | 187 (160) | 150 (131) | 168 (143) | 141 (124) |
-| On the grassy hill | 180 (162) | 145 (129) | 143 (129) | 131 (121) |
-| In a meadow | 175 (148) | 146 (131) | 129 (117) | 112 (99) |
-| Inside the thick wood | 124 (114) | 102 (95) | 111 (103) | 99 (92) |
+| High above the forest | 396 (313) | 255 (204) | 223 (188) | 210 (181) |
+| On a ridge | 327 (272) | 223 (189) | 208 (175) | 194 (165) |
+| At the lake | 192 (164) | 154 (128) | 177 (154) | 154 (128) |
+| On the grassy hill | 181 (152) | 148 (128) | 147 (120) | 137 (116) |
+| In a meadow | 182 (157) | 151 (127) | 134 (112) | 117 (99) |
+| Inside the thick wood | 129 (108) | 109 (93) | 121 (103) | 106 (92) |
 
 The numbers are the trees standing in the world. Most graphics memory seen was 5 GB, counting everything open on the computer. Press **B** to measure your own; other cards are not tested yet, so your `forest_speed.txt` is very welcome as an issue.
 
