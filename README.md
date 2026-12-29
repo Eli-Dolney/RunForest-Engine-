@@ -4,9 +4,9 @@
 
 An open system for very large forests, inside the normal, free Godot. The graphics card chooses every frame which trees to draw and how. The test world is 4 x 4 km with 10,264,714 trees and comes in five versions: green valley, northern summer, autumn, winter and redwoods. It is an experiment that keeps growing.
 
-[![Short preview of the forest](docs/preview.webp)](https://github.com/Eli-Dolney/RunForest-Engine-/releases/latest)
+[![Short preview of the forest](docs/preview.webp)](https://github.com/Eli-Dolney/RunForest-Engine-/raw/video/runforest_1080p60.mp4)
 
-**[Watch the full video](https://github.com/Eli-Dolney/RunForest-Engine-/releases/latest)** (50 seconds, 1080p, 60 frames a second, 89 MB). It was filmed on an RTX 4080 frame by frame, with the settings of the game but four times as many pixels for smoother edges, so it is not a live recording. Live speeds are below.
+**[Watch the full video](https://github.com/Eli-Dolney/RunForest-Engine-/raw/video/runforest_1080p60.mp4)** (50 seconds, 1080p, 60 frames a second, 89 MB). It was filmed on an RTX 4080 frame by frame, with the settings of the game but four times as many pixels for smoother edges, so it is not a live recording. Live speeds are below.
 
 | | |
 |---|---|
